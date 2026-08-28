@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Évaluation DevOps — banque d'investissement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======================= ÉCRAN D'ACCUEIL ======================= -->
+<section id="screen-intro" class="screen active">
+  <div class="wrap wrap-intro">
+
+    <div class="masthead">
+      <div class="masthead-line">
+        <span class="masthead-mark">DevOps</span>
+        <span class="masthead-sep">/</span>
+        <span class="masthead-role">Habilitation technique</span>
+      </div>
+      <div class="masthead-rule"></div>
+    </div>
+
+    <h1 class="title">Le DevOps en BFI</h1>
+    <p class="lede">
+      Chaque question part d'une situation réelle rencontrée par un DevOps en salle des marchés,
+      du déploiement raté au certificat expiré. Vous choisissez la réponse qui tient face à un audit.
+      Le quiz monte en difficulté au fil des questions.
+    </p>
+
+    <div class="intro-meta">
+      <div class="intro-meta-item">
+        <span class="intro-meta-n">30</span>
+        <span class="intro-meta-l">questions</span>
+      </div>
+      <div class="intro-meta-item">
+        <span class="intro-meta-n">10</span>
+        <span class="intro-meta-l">domaines</span>
+      </div>
+      </div>
+
+    <button class="btn btn-primary btn-lg" id="btn-start">Commencer le quiz</button>
+  </div>
+</section>
+
+<!-- ======================= ÉCRAN QUIZ ======================= -->
+<section id="screen-quiz" class="screen">
+  <div class="quiz-shell">
+
+    <header class="case-header">
+      <div class="case-header-row">
+        <div class="case-id-block">
+          <span class="case-domain-tag" id="domain-letter">A</span>
+          <div class="case-id-text">
+            <span class="case-id" id="case-id">QUESTION 01</span>
+            <span class="case-domain-name" id="domain-name">CI/CD</span>
+          </div>
+        </div>
+        <button class="btn btn-quiet" id="btn-stop">Arrêter et voir le score</button>
+      </div>
+      <div class="tally-strip" id="tally-strip" aria-label="questions traitées"></div>
+    </header>
+
+    <main class="case-body">
+      <p class="domain-intro" id="domain-intro"></p>
+
+      <article class="scenario-block">
+        <p class="scenario-label">Situation</p>
+        <p class="scenario-text" id="scenario-text"></p>
+      </article>
+
+      <h2 class="question-text" id="question-text"></h2>
+
+      <div class="options" id="options"></div>
+
+      <div class="feedback" id="feedback" hidden>
+        <p class="feedback-verdict" id="feedback-verdict"></p>
+        <p class="feedback-explain" id="feedback-explain"></p>
+      </div>
+
+      <div class="case-actions">
+        <button class="btn btn-primary" id="btn-next" disabled>Question suivante</button>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ======================= ÉCRAN RÉSULTATS ======================= -->
+<section id="screen-results" class="screen">
+  <div class="wrap">
+
+    <div class="masthead">
+      <div class="masthead-line">
+        <span class="masthead-mark">DevOps</span>
+        <span class="masthead-sep">/</span>
+        <span class="masthead-role" id="results-eyebrow">Bilan</span>
+      </div>
+      <div class="masthead-rule"></div>
+    </div>
+
+    <h1 class="title" id="results-title">Bilan</h1>
+
+    <div class="score-hero">
+      <div class="score-block">
+        <span class="score-big" id="score-big">0%</span>
+        <span class="score-small">score pondéré</span>
+      </div>
+      <div class="score-side">
+        <p class="score-verdict" id="score-verdict"></p>
+        <div class="score-facts" id="score-facts"></div>
+      </div>
+    </div>
+
+    <h3 class="breakdown-title">Par domaine</h3>
+    <div class="breakdown" id="breakdown"></div>
+
+    <div class="results-actions">
+      <button class="btn btn-primary" id="btn-restart">Reprendre à zéro</button>
+    </div>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
