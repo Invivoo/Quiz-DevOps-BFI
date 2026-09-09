@@ -61,7 +61,8 @@
         </div>
         <button class="btn btn-quiet" id="btn-stop">Arrêter et voir le score</button>
       </div>
-      <div class="tally-strip" id="tally-strip" aria-label="questions traitées"></div>
+      <div class="tally-strip" id="tally-strip" aria-label="questions traitées, cliquer pour revoir"></div>
+      <p class="tally-hint" id="tally-hint" hidden>Cliquez sur une case traitée pour revoir la question.</p>
     </header>
 
     <main class="case-body">
@@ -101,6 +102,11 @@
       <div class="masthead-rule"></div>
     </div>
 
+    <div class="shared-banner" id="shared-banner" hidden>
+      <span class="shared-banner-tag">Résultat partagé</span>
+      <span class="shared-banner-text">Vous consultez le score de quelqu'un d'autre, en lecture seule.</span>
+    </div>
+
     <h1 class="title" id="results-title">Bilan</h1>
 
     <div class="score-hero">
@@ -117,11 +123,54 @@
     <h3 class="breakdown-title">Par domaine</h3>
     <div class="breakdown" id="breakdown"></div>
 
+    <h3 class="breakdown-title" id="review-list-title">Revoir les questions</h3>
+    <div class="tally-strip tally-strip-lg" id="results-tally-strip" aria-label="revoir une question"></div>
+
+    <div class="share-block" id="share-block">
+      <p class="share-label">Partager ce résultat</p>
+      <div class="share-row">
+        <input type="text" class="share-input" id="share-input" readonly aria-label="Lien de partage">
+        <button class="btn btn-primary" id="btn-share-copy">Copier le lien</button>
+      </div>
+      <p class="share-note" id="share-note">Le lien reproduit ce score exact, en lecture seule — sans les questions non traitées.</p>
+    </div>
+
     <div class="results-actions">
       <button class="btn btn-primary" id="btn-restart">Reprendre à zéro</button>
     </div>
   </div>
 </section>
+
+<!-- ======================= MODALE DE CONSULTATION ======================= -->
+<div class="review-overlay" id="review-overlay" hidden>
+  <div class="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-question-text">
+    <div class="review-modal-header">
+      <div class="case-id-block">
+        <span class="case-domain-tag" id="review-domain-letter">A</span>
+        <div class="case-id-text">
+          <span class="case-id" id="review-case-id">QUESTION 01</span>
+          <span class="case-domain-name" id="review-domain-name">CI/CD</span>
+        </div>
+      </div>
+      <button class="btn btn-quiet review-close" id="review-close" aria-label="Fermer">Fermer</button>
+    </div>
+
+    <div class="review-modal-body">
+      <article class="scenario-block">
+        <p class="scenario-label">Situation</p>
+        <p class="scenario-text" id="review-scenario-text"></p>
+      </article>
+
+      <h2 class="question-text" id="review-question-text"></h2>
+
+      <div class="options" id="review-options"></div>
+
+      <div class="feedback" id="review-feedback">
+        <p class="feedback-explain" id="review-feedback-explain"></p>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script src="data.js"></script>
 <script src="app.js"></script>

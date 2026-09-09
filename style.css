@@ -228,7 +228,8 @@ body{
 
 /* Tally strip: pas une barre de progression animée, une rangée de cases
    cochées à l'encre — l'idée d'un registre qu'on remplit dossier après
-   dossier, pas d'une jauge de complétion gamifiée. */
+   dossier, pas d'une jauge de complétion gamifiée. Les cases traitées sont
+   cliquables : on rouvre le dossier correspondant en consultation. */
 .tally-strip{
   display:flex;
   gap:4px;
@@ -239,10 +240,29 @@ body{
   border:1px solid var(--rule-strong);
   border-radius:1px;
   background:transparent;
+  padding:0;
+  cursor:default;
+  transition:transform .1s ease, box-shadow .12s ease;
 }
-.tally-mark.done{ background:var(--ink); border-color:var(--ink); }
+.tally-mark.current{ border-color:var(--brass); border-width:1.5px; background:transparent; }
+.tally-mark.correct{ background:var(--stamp-green); border-color:var(--stamp-green); }
 .tally-mark.wrong{ background:var(--stamp-red); border-color:var(--stamp-red); }
-.tally-mark.current{ border-color:var(--brass); border-width:1.5px; }
+.tally-mark.clickable{ cursor:pointer; }
+.tally-mark.clickable:hover{ transform:scaleY(1.6); box-shadow:0 0 0 1px var(--ink); }
+.tally-mark.clickable:focus-visible{ outline:2px solid var(--brass); outline-offset:2px; }
+
+.tally-hint{
+  font-family:var(--mono);
+  font-size:10.5px;
+  color:var(--ink-faint);
+  margin:8px 0 0;
+}
+
+/* Variante plus grande utilisée sur l'écran résultats, où les cases sont
+   la seule façon d'accéder à la relecture des questions. */
+.tally-strip-lg{ gap:6px; margin-bottom:40px; }
+.tally-strip-lg .tally-mark{ width:20px; height:20px; border-radius:2px; }
+.tally-strip-lg .tally-mark.notreached{ background:repeating-linear-gradient(45deg, var(--rule) 0 3px, transparent 3px 6px); }
 
 /* ==========================================================================
    CORPS DE LA QUESTION
@@ -507,8 +527,127 @@ body{
 .results-actions{ display:flex; margin-top:8px; }
 
 /* ==========================================================================
-   RESPONSIVE
+   MODALE DE CONSULTATION — rouvrir un dossier déjà traité, sans quitter
+   l'écran en cours. Même vocabulaire visuel que la question (bloc situation,
+   options, feedback), en lecture seule : options désactivées d'emblée.
    ========================================================================== */
+.review-overlay{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(33,30,25,0.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.review-overlay[hidden]{ display:none; }
+.review-modal{
+  background:var(--paper);
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius);
+  max-width:700px;
+  width:100%;
+  max-height:88vh;
+  overflow-y:auto;
+  box-shadow:0 18px 48px rgba(33,30,25,0.28);
+}
+.review-modal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:22px 24px;
+  border-bottom:1px solid var(--rule-strong);
+  position:sticky;
+  top:0;
+  background:var(--paper);
+}
+.review-modal-body{ padding:26px 24px 30px; }
+.review-modal-body .feedback{ margin-top:20px; }
+.review-close{ flex-shrink:0; }
+
+/* Réutilise .option mais figé en lecture seule : la sélection d'origine et
+   la bonne réponse restent visibles, sans hover ni curseur cliquable. */
+.review-modal-body .option{ cursor:default; }
+.review-modal-body .option:hover{ border-color:var(--rule-strong); background:var(--paper-raised); }
+
+/* ==========================================================================
+   BANNIÈRE RÉSULTAT PARTAGÉ
+   ========================================================================== */
+.shared-banner{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  background:var(--brass-soft);
+  border:1px solid var(--brass);
+  border-radius:var(--radius);
+  padding:12px 16px;
+  margin-bottom:28px;
+}
+.shared-banner[hidden]{ display:none; }
+.shared-banner-tag{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--ink);
+  background:var(--paper-raised);
+  border:1px solid var(--brass);
+  border-radius:2px;
+  padding:3px 8px;
+  flex-shrink:0;
+}
+.shared-banner-text{
+  font-family:var(--serif);
+  font-size:14px;
+  color:var(--ink-soft);
+}
+
+/* ==========================================================================
+   PARTAGE DU SCORE
+   ========================================================================== */
+.share-block{
+  border-top:1px solid var(--rule-strong);
+  padding-top:26px;
+  margin-bottom:36px;
+}
+.share-label{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  margin:0 0 12px;
+}
+.share-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.share-input{
+  flex:1;
+  min-width:220px;
+  font-family:var(--mono);
+  font-size:12.5px;
+  color:var(--ink-soft);
+  background:var(--paper-raised);
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius);
+  padding:11px 14px;
+}
+.share-input:focus-visible{ outline:2px solid var(--brass); outline-offset:1px; }
+.share-note{
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--ink-faint);
+  margin:10px 0 0;
+}
+.btn-copied{ background:var(--stamp-green); border-color:var(--stamp-green); color:var(--paper); }
+
+
 @media (max-width: 640px){
   .wrap{ padding:40px 20px 80px; }
   .wrap-intro{ padding-top:48px; }
@@ -521,6 +660,11 @@ body{
   .btn-quiet{ order:3; font-size:11px; padding:7px 12px; }
   .bd-row{ grid-template-columns:22px 1fr 68px; }
   .score-big{ font-size:3.2rem; }
+  .review-modal{ max-height:94vh; }
+  .review-modal-header{ padding:16px 18px; }
+  .review-modal-body{ padding:18px 18px 24px; }
+  .share-row{ flex-direction:column; }
+  .share-row .btn{ width:100%; }
 }
 
 @media (prefers-reduced-motion: reduce){
